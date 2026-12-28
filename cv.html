@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — José Antonio Rodríguez Teruel</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23f59e0b'%3ECV%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --line: #d1d5db;
+      --accent: #1f2937;
+      --bg-screen: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg-screen);
+      line-height: 1.32;
+      font-size: 9.6pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .print-bar {
+      max-width: 8.5in;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .print-bar button {
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .print-bar button:hover {
+      background: #fbbf24;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      max-height: 11in;
+      margin: 12px auto 24px;
+      background: #ffffff;
+      padding: 0.42in 0.52in;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.12;
+    }
+
+    .headline {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .contact {
+      font-size: 8.9pt;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 10px;
+    }
+
+    .contact a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    section {
+      margin-bottom: 8px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 9.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+    }
+
+    p {
+      margin-bottom: 3px;
+    }
+
+    .entry {
+      margin-bottom: 6px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 9.6pt;
+      color: var(--ink);
+    }
+
+    .entry-sub {
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-size: 9.1pt;
+    }
+
+    .entry-date {
+      font-size: 8.8pt;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 15px;
+      margin-top: 2px;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    .skills-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .skills-list li {
+      margin-bottom: 2.5px;
+    }
+
+    .skills-list strong {
+      color: var(--ink);
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .print-bar {
+        display: none !important;
+      }
+
+      .page {
+        width: 100%;
+        min-height: auto;
+        max-height: none;
+        margin: 0;
+        padding: 0.4in 0.5in;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .print-bar,
+      .page {
+        width: auto;
+        max-height: none;
+        margin: 10px;
+      }
+      .page {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>CV Formato ATS (1 página)</strong> — Usa Ctrl+P → Destino: Guardar como PDF (sin encabezados/pies de página).</span>
+    <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>José Antonio Rodríguez Teruel</h1>
+      <div class="headline">Especialista en Automatización con IA, Integración de Sistemas y Director de Producto Indie</div>
+      <div class="contact">
+        <span>Santa Bárbara, Honduras</span>
+        <span>•</span>
+        <a href="tel:+50499605804">+504 9960-5804</a>
+        <span>•</span>
+        <a href="mailto:antoniojte17@gmail.com">antoniojte17@gmail.com</a>
+        <span>•</span>
+        <a href="https://github.com/JoseA-17" target="_blank" rel="noopener">github.com/JoseA-17</a>
+        <span>•</span>
+        <span>Colita Estudio: <a href="mailto:estudioscolita@gmail.com">estudioscolita@gmail.com</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Perfil Profesional</h2>
+      <p>
+        Estudiante avanzado de Ingeniería en Computación (UTH Honduras, graduación est. agosto 2027) y fundador de
+        <strong>Colita Estudio</strong>. Enfocado en dirigir agentes de IA, integrar herramientas digitales, dar
+        dirección visual/de producto y validar calidad (QA) para entregar sistemas terminados. Orientado a roles de
+        <strong>Automatización con IA, QA Funcional, Soporte TI e Integración de Sistemas</strong> (remoto o local).
+      </p>
+    </section>
+
+    <section>
+      <h2>Experiencia y Dirección de Producto</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">Fundador y Director de Producto Indie</span>
+            <span class="entry-sub"> — Colita Estudio (Unreal Engine / Producción Digital)</span>
+          </div>
+          <span class="entry-date">Actualidad</span>
+        </div>
+        <ul>
+          <li><strong>A un Silbido de Distancia (En desarrollo activo):</strong> survival horror narrativo en primera persona (bodycam) en Unreal Engine; dirección de alcance, pruebas iterativas de experiencia (QA) y devlogs en TikTok y YouTube.</li>
+          <li><strong>Apex Master (Terminado — Demo no comercial):</strong> simulador de carreras en Unreal Engine 5.8.4 con 13 autos, 3 circuitos reales, Showroom 3D, Ghost Car y 6 HUDs; validación funcional de extremo a extremo.</li>
+          <li><strong>Elemental Trinity (Terminado) y Scam Mechanic (Prototipo en pausa):</strong> juego 2D de acción-aventura en Python/Pygame (4 personajes, 12+ escenas y 3 jefes) y concepto de taller automotriz en Unity.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">Automatización con IA e Integración de Sistemas</span>
+            <span class="entry-sub"> — Proyectos Propios y Demos para Negocios</span>
+          </div>
+          <span class="entry-date">2025 – Actualidad</span>
+        </div>
+        <ul>
+          <li>Orquestación de agentes de IA (Antigravity, Claude) con workflows documentados para construir interfaces web rápidas, herramientas internas y prototipos comerciales listos para validar con clientes.</li>
+          <li><strong>Colita Estudio — Centro de Mando:</strong> panel local ligero (Node.js nativo + HTML/CSS/JS + JSON) para control semanal de tareas, avance y biblioteca de prompts reutilizables.</li>
+          <li>Diseño de plantillas web vendibles para negocios locales (catálogos y cotizadores interactivos con enlace directo a WhatsApp) y flujos multimedia con OBS Studio.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">Operación Comercial y Levantamiento de Datos en Campo</span>
+            <span class="entry-sub"> — Negocio Local y Encuestas</span>
+          </div>
+          <span class="entry-date">Experiencia Previa</span>
+        </div>
+        <ul>
+          <li>Atención directa a clientes, registro de ventas diarias, inventario y cuadre de caja; levantamiento de encuestas y censos presenciales con apps móviles y geolocalización cumpliendo metas de 30–60 entrevistas diarias.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Proyectos Académicos Destacados (UTH)</h2>
+      <div class="entry">
+        <ul>
+          <li><strong>ApexParts (Coordinador — Web PHP/MySQL + App Android):</strong> plataforma híbrida para venta de repuestos automotrices integrando POS con lector de barras, e-commerce con cotizaciones, corte de caja, dashboard y app móvil con compatibilidad por vehículo.</li>
+          <li><strong>Turbo Dynamics (Prototipo Web PHP/MySQL):</strong> sistema administrativo para inventario de repuestos con búsqueda por SKU, gestión de clientes, usuarios y tablero de métricas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Educación y Certificaciones</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">Ingeniería en Computación</span>
+            <span class="entry-sub"> — Universidad Tecnológica de Honduras (UTH)</span>
+          </div>
+          <span class="entry-date">En curso · Graduación est. Ago 2027</span>
+        </div>
+        <p>10 asignaturas restantes · <strong>Certificaciones:</strong> Introducción a Cisco (Cisco NetAcad) · Base de Datos I (Oracle).</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Habilidades y Herramientas</h2>
+      <ul class="skills-list">
+        <li><strong>IA y Automatización:</strong> Orquestación de agentes de IA (Antigravity, Claude), ingeniería de prompts, workflows operativos y documentación técnica clara.</li>
+        <li><strong>Producto y QA:</strong> Pruebas funcionales, detección de fallos UX/UI, dirección visual, coordinación de equipos y entregas listas para usar.</li>
+        <li><strong>Soporte TI y Entorno Técnico:</strong> Redes básicas (Cisco Networking, MikroTik/WinBox), Git/GitHub, prototipado web (HTML/CSS/JS, Node.js asistido por IA), Unreal Engine, OBS Studio, despliegue en Vercel / GitHub Pages.</li>
+        <li><strong>Idiomas:</strong> Español (Nativo) · Inglés técnico (lectura de documentación y herramientas).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
