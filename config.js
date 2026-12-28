@@ -4,5 +4,5 @@ window.SITE_CONFIG = {
   linkedinPersonal: '',     // Pega aquí tu enlace de LinkedIn cuando lo tengas
   colitaTikTok: 'https://www.tiktok.com/@colita.estudios',
   colitaYouTube: 'https://www.youtube.com/@ColitaEstudios',
-  colitaInstagram: ''       // Pega aquí tu enlace de Instagram cuando lo tengas
+  colitaInstagram: 'https://www.instagram.com/estudioscolita/'
 };
