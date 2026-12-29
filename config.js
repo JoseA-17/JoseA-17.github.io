@@ -1,8 +1,7 @@
-// Edita aquí tus enlaces exactos cuando los tengas a mano (sin tocar el HTML).
+// Configuración pública de Colita Estudio (100% marca del estudio, sin datos personales).
 window.SITE_CONFIG = {
-  githubPersonal: 'https://github.com/JoseA-17',
-  linkedinPersonal: '',     // Pega aquí tu enlace de LinkedIn cuando lo tengas
-  colitaTikTok: 'https://www.tiktok.com/@colita.estudios',
+  colitaInstagram: 'https://www.instagram.com/estudioscolita/',
   colitaYouTube: 'https://www.youtube.com/@ColitaEstudios',
-  colitaInstagram: 'https://www.instagram.com/estudioscolita/'
+  colitaTikTok: 'https://www.tiktok.com/@colita.estudios',
+  colitaEmail: 'estudioscolita@gmail.com'
 };
