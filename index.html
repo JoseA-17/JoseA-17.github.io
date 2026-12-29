@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Colita Estudio · Autos, físicas reales y videojuegos indie</title>
-  <meta name="description" content="Colita Estudio — Estudio indie desde Honduras. Autos, físicas reales y videojuegos hechos desde cero. Vitrina de proyectos, El Baúl y comunidad.">
+  <title>Colita Estudio · Autos, físicas y videojuegos indie</title>
+  <meta name="description" content="Colita Estudio — Estudio indie desde Honduras. Autos, físicas y videojuegos hechos desde cero. Prueba el Dyno Virtual, explora la Vitrina y abre El Baúl.">
   <meta name="theme-color" content="#F7F2E8">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C65A2E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23FFFBF4'%3ECE%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,13 +26,13 @@
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#vitrina">Vitrina</a>
         <a href="#baul">El Baúl</a>
-        <a href="#comunidad" class="nav-pill">Comunidad</a>
+        <a href="./dyno/" class="nav-pill">🔥 Dyno</a>
       </nav>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- 1. HERO + VITRINA DE PROYECTOS -->
+    <!-- SECCIÓN 1: HERO + ACCESO DESTACADO AL DYNO VIRTUAL -->
     <section class="hero">
       <div class="container">
         <div class="hero-card">
@@ -43,72 +43,59 @@
             </p>
             <h1>Colita Estudio</h1>
             <p class="hero-lead">
-              Autos, físicas reales y videojuegos hechos desde cero.
+              Colita Estudio — Estudio indie desde Honduras. Autos, físicas y videojuegos hechos desde cero.
             </p>
             <p class="hero-sub">
-              Un taller creativo donde mezclamos motor, código y experimentación: desde simuladores de manejo y kits para
-              Unreal Engine hasta los prototipos que nos trajeron hasta aquí.
+              Un taller digital donde armamos simuladores de manejo, herramientas para creadores y experimentos
+              interactivos para la comunidad.
             </p>
             <div class="hero-actions">
-              <a href="#vitrina" class="btn btn-primary">Ver proyectos activos</a>
-              <a href="#baul" class="btn btn-secondary">Abrir El Baúl ↓</a>
+              <a href="./dyno/" class="btn btn-primary btn-dyno-hero">🔥 Probar el Dyno Virtual</a>
+              <a href="#vitrina" class="btn btn-secondary">Ver proyectos</a>
             </div>
           </div>
 
-          <div class="hero-stamp" aria-label="Resumen del estudio">
-            <div class="stamp-row">
-              <span class="stamp-k">Enfoque</span>
-              <span class="stamp-v">Autos · Físicas · UE5</span>
+          <a href="./dyno/" class="hero-dyno-teaser" aria-label="Abrir el Dyno Virtual Interactivo de Colita Estudio">
+            <div class="teaser-top">
+              <span class="teaser-label">NUEVO · INTERACTIVO</span>
+              <span class="teaser-chip">TOP 10</span>
             </div>
-            <div class="stamp-row">
-              <span class="stamp-k">Formato</span>
-              <span class="stamp-v">Devlogs, demos &amp; kits</span>
+            <svg viewBox="0 0 320 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="16" y1="108" x2="304" y2="108" stroke="#E0D5C3" stroke-width="1.2"/>
+              <line x1="16" y1="74" x2="304" y2="74" stroke="#E0D5C3" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="16" y1="40" x2="304" y2="40" stroke="#E0D5C3" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="192" y1="18" x2="192" y2="112" stroke="#1E1B18" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <!-- Torque curve (ochre) -->
+              <path d="M22 92 C72 68, 128 52, 192 54 C242 56, 274 68, 298 84" stroke="#B57620" stroke-width="3" stroke-linecap="round"/>
+              <!-- HP curve (terracotta) crossing at 5252 RPM -->
+              <path d="M22 104 C82 96, 138 78, 192 54 C236 34, 272 24, 298 30" stroke="#C65A2E" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="192" cy="54" r="5.5" fill="#1E1B18" stroke="#FFFDF8" stroke-width="2"/>
+              <text x="192" y="124" text-anchor="middle" fill="#5A5248" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">5,252 RPM</text>
+              <text x="24" y="27" fill="#C65A2E" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">HP</text>
+              <text x="48" y="27" fill="#B57620" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">TORQUE</text>
+            </svg>
+            <div class="teaser-footer">
+              <span>Elige un auto stock, métele mods y compara tu WHP.</span>
+              <strong>Abrir →</strong>
             </div>
-            <div class="stamp-row">
-              <span class="stamp-k">Comunidad</span>
-              <span class="stamp-v">@estudioscolita</span>
-            </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- SECCIÓN 2: VITRINA DE PROYECTOS -->
     <section id="vitrina" class="section">
       <div class="container">
         <div class="section-head">
           <p class="kicker">01 · Lo actual</p>
           <h2 class="section-title">Vitrina de Proyectos</h2>
           <p class="section-desc">
-            Lo que está vivo hoy en el taller de Colita Estudio: demos jugables, herramientas listas para la comunidad y
-            lo que viene en camino.
+            Herramientas modulares, demos jugables y lo que se cocina hoy dentro de Colita Estudio.
           </p>
         </div>
 
         <div class="projects-grid">
-          <!-- Tarjeta 1: Apex Master -->
-          <article class="card project-card">
-            <div class="card-media">
-              <img src="assets/apex-master.jpg" alt="Apex Master: captura de carrera en circuito con HUD telemétrico en Unreal Engine 5" loading="eager">
-              <span class="media-badge">UE5 · Showcase</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="badge badge-ochre">Demo técnica · No comercial</span>
-              </div>
-              <h3>Apex Master</h3>
-              <p>
-                Simulador de carreras construido en Unreal Engine 5 con enfoque en manejo, telemetría y atmósfera de
-                circuito.
-              </p>
-              <ul class="feature-list">
-                <li>13 autos jugables y 3 circuitos reales</li>
-                <li>Showroom 3D interactivo y Ghost Car</li>
-                <li>Clima dinámico y múltiples horarios</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Tarjeta 2: Tactical Bodycam & Flashlight Kit -->
+          <!-- Tarjeta 1: Tactical Bodycam & Flashlight Kit -->
           <article class="card project-card card-featured">
             <div class="card-media media-illustrated" aria-hidden="true">
               <svg class="kit-art" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -132,17 +119,45 @@
             </div>
             <div class="card-body">
               <div class="card-meta">
-                <span class="badge badge-promo">PRONTO · GRATIS LOS PRIMEROS DÍAS</span>
+                <span class="badge badge-promo">PRONTO GRATIS · HASTA EL 1 ENE</span>
               </div>
               <h3>Tactical Bodycam &amp; Flashlight Kit</h3>
               <p>
-                Kit modular listo para enchufar en cualquier proyecto de Unreal Engine 5 y lograr estética bodycam real
-                en minutos.
+                Kit modular <strong>100% Blueprint</strong> listo para enchufar en Unreal Engine 5 y conseguir óptica
+                bodycam, linterna táctica y HUD en minutos.
               </p>
               <ul class="feature-list">
                 <li>100% Blueprint — sin compilar C++</li>
                 <li>3 presets visuales configurables</li>
                 <li>Linterna táctica reactiva y menú dinámico</li>
+              </ul>
+              <div class="card-action">
+                <a id="bodycamDownloadBtn" href="#vitrina" class="btn btn-card btn-card-waiting" aria-disabled="true">
+                  Disponible muy pronto
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Apex Master -->
+          <article class="card project-card">
+            <div class="card-media">
+              <img src="assets/apex-master.jpg" alt="Apex Master: captura de carrera en circuito con HUD telemétrico en Unreal Engine 5" loading="eager">
+              <span class="media-badge">UE5 · Showcase</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge-ochre">Demo técnica · No comercial</span>
+              </div>
+              <h3>Apex Master</h3>
+              <p>
+                Simulador de carreras en Unreal Engine 5 enfocado en físicas de manejo, telemetría y atmósfera de
+                circuito real.
+              </p>
+              <ul class="feature-list">
+                <li>13 autos jugables y 3 circuitos reales</li>
+                <li>Showroom 3D interactivo y Ghost Car</li>
+                <li>Clima dinámico y múltiples horarios</li>
               </ul>
             </div>
           </article>
@@ -168,15 +183,15 @@
       </div>
     </section>
 
-    <!-- 2. EL BAÚL / LABORATORIO -->
+    <!-- SECCIÓN 3: EL BAÚL / LABORATORIO -->
     <section id="baul" class="section section-vault">
       <div class="container">
         <div class="section-head">
           <p class="kicker">02 · Cómo empezó todo</p>
           <h2 class="section-title">El Baúl / Laboratorio</h2>
           <p class="section-desc">
-            Antes de Unreal Engine hubo experimentos, trasnoches y prototipos reales. Aquí guardamos la historia honesta
-            de los proyectos que formaron a Colita Estudio.
+            Los prototipos reales que abrieron camino antes de Unreal Engine 5: experimentos honestos, aprendizajes y
+            versiones que se quedaron en el archivo del taller.
           </p>
         </div>
 
@@ -191,11 +206,11 @@
                 <span class="vault-tag">Archivo #01</span>
               </div>
               <h3>Elemental Trinity</h3>
-              <p class="vault-lead">“Todo empezó un día probando la librería Pygame.”</p>
+              <p class="vault-lead">Primer juego serio nacido explorando Pygame.</p>
               <p>
-                Fue nuestro primer proyecto serio: nació de la curiosidad, creció con su propio lore y nos enseñó a
-                estructurar un juego completo desde cero. Se cerró no por falta de contenido ni ideas, sino por tiempo,
-                capacidad y desgaste — dejando la base real de todo lo que vino después.
+                RPG 2D con 4 personajes y 3 jefes, levantado desde cero para entender cómo se arma un juego completo.
+                Se cerró por tiempo y desgaste — no por falta de ideas — dejando la base real de todo lo que vino
+                después.
               </p>
             </div>
           </article>
@@ -216,109 +231,53 @@
             </div>
             <div class="vault-content">
               <div class="card-meta">
-                <span class="badge badge-soft">Unity · Inicios de 2025</span>
+                <span class="badge badge-soft">Unity · 2025</span>
                 <span class="vault-tag">Archivo #02</span>
               </div>
               <h3>Scam Mechanic</h3>
-              <p class="vault-lead">Simulador cómico de taller y compraventa de autos.</p>
+              <p class="vault-lead">Simulador cómico de taller automotriz.</p>
               <p>
-                Nació a inicios de 2025 con la idea de mezclar humor y mecánica automotriz. Su historia fue una montaña
-                rusa honesta: se pausó por falta de tiempo, se retomó, se volvió a pausar y al final se dejó en su
-                versión más estable posible con un loop jugable antes de pasar al siguiente reto.
+                Nació en 2025 mezclando humor y mecánica. Se pausó y retomó tres veces entre ideas nuevas y pruebas
+                hasta dejar su versión más estable con un loop jugable listo en el archivo.
               </p>
               <div class="vault-timeline" aria-label="Recorrido de Scam Mechanic">
                 <span>Inicio 2025</span>
-                <span>Pausa &amp; regreso</span>
-                <span>Loop estable</span>
-                <span>Siguiente etapa</span>
+                <span>3 pausas y regresos</span>
+                <span>Loop jugable estable</span>
               </div>
             </div>
           </article>
         </div>
       </div>
     </section>
-
-    <!-- 3. ZONA COMUNIDAD — PRÓXIMAMENTE -->
-    <section id="comunidad" class="section">
-      <div class="container">
-        <div class="community-banner">
-          <div class="community-copy">
-            <span class="badge badge-promo">Próximamente · Interactivo</span>
-            <h2>Dyno de Seguidores &amp; Ranking de Potencia</h2>
-            <p>
-              Muy pronto vas a poder meter tu auto stock al dinamómetro virtual de Colita Estudio y pelear por el Top 10
-              del ranking.
-            </p>
-            <p class="community-note">
-              Síguenos en redes para enterarte cuando abra el Dyno y para no perderte los días gratis del kit Bodycam.
-            </p>
-          </div>
-
-          <div class="dyno-preview" aria-hidden="true">
-            <div class="dyno-header">
-              <span>VIRTUAL DYNO · COLITA</span>
-              <span class="dyno-pill">TOP 10</span>
-            </div>
-            <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M16 108H304M16 74H304M16 40H304" stroke="#E6DCCB" stroke-width="1" stroke-dasharray="4 4"/>
-              <path d="M22 104C68 96 108 68 158 46C204 26 248 22 296 34" stroke="#C65A2E" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M22 98C72 78 122 58 176 54C224 51 264 60 296 74" stroke="#B87A24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
-              <circle cx="256" cy="25" r="5.5" fill="#C65A2E"/>
-            </svg>
-            <div class="dyno-stats">
-              <div><strong>HP</strong><span>Curva real</span></div>
-              <div><strong>TORQUE</strong><span>Por RPM</span></div>
-              <div><strong>RANK</strong><span>Seguidores</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="social-block">
-          <div class="social-head">
-            <h3>Sigue a Colita Estudio</h3>
-            <p>Devlogs, cultura automotriz, retos de motores y lanzamientos del estudio.</p>
-          </div>
-
-          <div class="social-links" aria-label="Redes oficiales de Colita Estudio">
-            <a id="linkInstagram" href="#comunidad" class="social-btn">
-              <span class="social-label">Instagram</span>
-              <span class="social-handle">@estudioscolita</span>
-            </a>
-            <a id="linkYouTube" href="#comunidad" class="social-btn">
-              <span class="social-label">YouTube</span>
-              <span class="social-handle">@ColitaEstudios</span>
-            </a>
-            <a id="linkTikTok" href="#comunidad" class="social-btn">
-              <span class="social-label">TikTok</span>
-              <span class="social-handle">@colita.estudios</span>
-            </a>
-            <a id="linkEmail" href="mailto:estudioscolita@gmail.com" class="social-btn social-btn-subtle">
-              <span class="social-label">Contacto Estudio</span>
-              <span class="social-handle">estudioscolita@gmail.com</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Colita Estudio · Hecho en Honduras</span>
-      <span>Autos · Físicas reales · Videojuegos indie</span>
+    <div class="container">
+      <div class="footer-social" aria-label="Canales oficiales de Colita Estudio">
+        <a id="linkInstagram" href="#inicio" class="social-pill">Instagram · @estudioscolita</a>
+        <a id="linkYouTube" href="#inicio" class="social-pill">YouTube · @ColitaEstudios</a>
+        <a id="linkTikTok" href="#inicio" class="social-pill">TikTok · @colita.estudios</a>
+        <a id="linkEmail" href="mailto:estudioscolita@gmail.com" class="social-pill social-pill-email">estudioscolita@gmail.com</a>
+      </div>
+      <div class="footer-inner">
+        <span>© 2026 Colita Estudio · Hecho en Honduras</span>
+        <span>Autos · Físicas · Videojuegos indie</span>
+      </div>
     </div>
   </footer>
 
   <script src="config.js"></script>
   <script>
-    (function applyStudioLinks() {
+    (function applyStudioConfig() {
       const cfg = window.SITE_CONFIG || {};
+
+      // Enlaces oficiales de Colita Estudio
       const externalLinks = [
         ['linkInstagram', cfg.colitaInstagram],
         ['linkYouTube', cfg.colitaYouTube],
         ['linkTikTok', cfg.colitaTikTok]
       ];
-
       externalLinks.forEach(([id, url]) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -328,7 +287,6 @@
           el.rel = 'noopener noreferrer';
         } else {
           el.hidden = true;
-          el.style.display = 'none';
         }
       });
 
@@ -336,11 +294,29 @@
       if (emailEl) {
         if (cfg.colitaEmail && cfg.colitaEmail.includes('@')) {
           emailEl.href = 'mailto:' + cfg.colitaEmail;
-          const handle = emailEl.querySelector('.social-handle');
-          if (handle) handle.textContent = cfg.colitaEmail;
+          emailEl.textContent = cfg.colitaEmail;
         } else {
           emailEl.hidden = true;
-          emailEl.style.display = 'none';
+        }
+      }
+
+      // Botón configurable del kit Tactical Bodycam en Fab
+      const bodycamBtn = document.getElementById('bodycamDownloadBtn');
+      if (bodycamBtn) {
+        const dl = (cfg.bodycamDownloadUrl || '').trim();
+        if (dl && /^https?:\/\//i.test(dl)) {
+          bodycamBtn.href = dl;
+          bodycamBtn.target = '_blank';
+          bodycamBtn.rel = 'noopener noreferrer';
+          bodycamBtn.textContent = 'Conseguir en Fab →';
+          bodycamBtn.classList.remove('btn-card-waiting');
+          bodycamBtn.classList.add('btn-card-active');
+          bodycamBtn.removeAttribute('aria-disabled');
+        } else {
+          bodycamBtn.href = '#vitrina';
+          bodycamBtn.textContent = 'Disponible muy pronto';
+          bodycamBtn.setAttribute('aria-disabled', 'true');
+          bodycamBtn.addEventListener('click', (ev) => ev.preventDefault());
         }
       }
     })();

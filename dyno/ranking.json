@@ -1,0 +1,61 @@
+{
+  "actualizado": "2026-12-29",
+  "nota": "Ranking oficial del Dyno Virtual de Colita Estudio. Para sumar un carro de comentarios, añade una entrada con badge: 'Comunidad'.",
+  "entradas": [
+    {
+      "piloto": "Taller Colita",
+      "auto": "Toyota Supra MK4 (2JZ-GTE)",
+      "mods": "Admisión + Escape + Repro Stg 2 + Turbo+IC + E85",
+      "traccion": "RWD",
+      "hpMotor": 709,
+      "whp": 603,
+      "torqueNm": 894,
+      "ceroACien": 3.2,
+      "badge": "Base Colita"
+    },
+    {
+      "piloto": "Taller Colita",
+      "auto": "Ford Mustang GT (Coyote 5.0)",
+      "mods": "Escape + Repro Stg 1 + E85",
+      "traccion": "RWD",
+      "hpMotor": 557,
+      "whp": 474,
+      "torqueNm": 680,
+      "ceroACien": 3.9,
+      "badge": "Base Colita"
+    },
+    {
+      "piloto": "Taller Colita",
+      "auto": "Nissan Skyline GT-R R34 (RB26)",
+      "mods": "Admisión + Escape + Repro Stg 2",
+      "traccion": "AWD",
+      "hpMotor": 410,
+      "whp": 328,
+      "torqueNm": 560,
+      "ceroACien": 4.1,
+      "badge": "Base Colita"
+    },
+    {
+      "piloto": "Taller Colita",
+      "auto": "Mitsubishi Lancer Evo IX",
+      "mods": "Admisión + Repro Stg 1 + Aligerado",
+      "traccion": "AWD",
+      "hpMotor": 358,
+      "whp": 296,
+      "torqueNm": 482,
+      "ceroACien": 4.1,
+      "badge": "Base Colita"
+    },
+    {
+      "piloto": "Taller Colita",
+      "auto": "Honda Civic Type R / Si (K20)",
+      "mods": "Admisión + Escape + Repro Stg 1",
+      "traccion": "FWD",
+      "hpMotor": 238,
+      "whp": 209,
+      "torqueNm": 229,
+      "ceroACien": 6.1,
+      "badge": "Base Colita"
+    }
+  ]
+}
