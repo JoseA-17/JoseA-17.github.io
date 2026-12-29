@@ -4,7 +4,7 @@ window.SITE_CONFIG = {
   colitaYouTube: 'https://www.youtube.com/@ColitaEstudios',
   colitaTikTok: 'https://www.tiktok.com/@colita.estudios',
   colitaEmail: 'estudioscolita@gmail.com',
-  // Pega aquí el enlace de descarga/Fab del kit cuando esté publicado.
-  // Si está vacío, la tarjeta muestra automáticamente "Disponible muy pronto".
+  // Pega aquí el enlace de descarga en itch.io cuando esté publicado.
+  // Si está vacío, /bodycam/ muestra el botón deshabilitado "Disponible hoy en la noche (Gratis hasta el 1 de enero)".
   bodycamDownloadUrl: ''
 };
