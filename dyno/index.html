@@ -3,373 +3,296 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dyno Virtual · Colita Estudio</title>
-  <meta name="description" content="Simulador de dinamómetro virtual interactivo de Colita Estudio. Elige un auto stock, arma tus mods, corre la tirada y pelea por el Top 10 de la comunidad.">
-  <meta name="theme-color" content="#F7F2E8">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C65A2E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23FFFBF4'%3ECE%3C/text%3E%3C/svg%3E">
+  <title>Dyno Virtual Pro · Colita Estudio</title>
+  <meta name="description" content="Cabina de dinamómetro virtual interactiva de Colita Estudio. Elige un clásico, arma tus mods, escucha el motor, corre la tirada en rodillos y guarda tu hoja de Dyno PNG.">
+  <meta name="theme-color" content="#0F1115">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E05D2E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23FFFBF4'%3ECE%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dyno.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="../" class="brand" aria-label="Volver al Hub de Colita Estudio">
         <span class="brand-mark" aria-hidden="true">CE</span>
         <span class="brand-text">
           <strong>Colita Estudio</strong>
-          <span>Dyno Virtual</span>
+          <span>DYNO BAY · TELEMETRÍA</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Navegación del Dyno">
-        <a href="../">← Hub</a>
-        <a href="#ranking" class="nav-pill">Top 10</a>
+      <nav class="topbar-actions" aria-label="Acciones rápidas del Dyno">
+        <button id="audioToggleBtn" type="button" class="audio-btn is-on" aria-pressed="true" title="Activar o silenciar sonido del motor">
+          <span class="audio-ico" aria-hidden="true">🔊</span>
+          <span class="audio-lbl">Sonido</span>
+        </button>
+        <a href="../" class="top-link">← Hub</a>
+        <a href="#ranking" class="top-pill">Top 10</a>
       </nav>
     </div>
   </header>
 
-  <main class="container dyno-main">
-    <!-- Cabecera compacta -->
-    <section class="dyno-intro">
-      <p class="eyebrow">
-        <span class="dot" aria-hidden="true"></span>
-        Banco de pruebas · Física real
-      </p>
-      <h1>Dyno Virtual</h1>
-      <p class="intro-sub">
-        Sube un clásico stock a los rodillos, métele mejoras realistas y mira cómo <strong>Torque</strong> y
-        <strong>HP</strong> se cruzan exacto en <code>5,252 RPM</code> — luego compara tus <strong>WHP reales</strong>
-        a las llantas.
-      </p>
-    </section>
+  <main class="shell">
+    <!-- CABINA COMPACTA: Controles a la izquierda, Banco + Tacómetro + Gráfica a la derecha -->
+    <section class="cockpit" aria-label="Cabina de dinamómetro virtual">
+      <!-- PANEL TELEMETRÍA (en móvil queda fijo arriba mientras eliges mods) -->
+      <div class="stage-col">
+        <div class="bay-sticky-wrap">
+          <div class="bay-frame">
+            <div class="bay-hud-top">
+              <div class="bay-title-block">
+                <span class="bay-kicker">CABINA 01 · RODILLOS INERCIALES</span>
+                <h1 id="activeCarTitle" class="bay-title">Toyota Supra MK4 (2JZ-GTE)</h1>
+              </div>
+              <div class="bay-badges">
+                <span id="driveBadge" class="hud-chip">RWD · -15%</span>
+                <span id="runStateBadge" class="state-chip">LISTO</span>
+              </div>
+            </div>
 
-    <!-- Layout principal: Controles + Banco/Gráfica -->
-    <section class="dyno-grid" aria-label="Simulador de dinamómetro">
-      <!-- PANEL DE CONFIGURACIÓN -->
-      <div class="panel panel-controls">
-        <div class="panel-head">
-          <span class="step-tag">01</span>
-          <h2>Auto Stock</h2>
+            <div class="bay-visual-row">
+              <div class="bay-canvas-box">
+                <canvas id="bayCanvas" width="760" height="230" aria-label="Animación 60 fps del auto sobre rodillos de dinamómetro"></canvas>
+              </div>
+              <div class="tach-box">
+                <canvas id="tachCanvas" width="240" height="220" aria-label="Tacómetro analógico digital con luz de cambio"></canvas>
+              </div>
+            </div>
+
+            <!-- Barra compacta visible en móvil cuando se hace scroll -->
+            <div class="mobile-telemetry-strip" aria-live="polite">
+              <span><b id="mobRpm">900</b> RPM</span>
+              <span><b id="mobWhp">—</b> WHP</span>
+              <span class="mob-drive" id="mobDrive">RWD</span>
+            </div>
+          </div>
         </div>
 
-        <label class="field-label" for="carSelect">Elige un clásico o ingresa el tuyo</label>
-        <select id="carSelect" class="field-select"></select>
+        <!-- GRÁFICA EN VIVO -->
+        <div class="telemetry-card">
+          <div class="chart-head">
+            <div class="chart-legend">
+              <span class="leg"><i class="sw sw-hp"></i>HP Motor</span>
+              <span class="leg"><i class="sw sw-tq"></i>Torque (lb-ft)</span>
+              <span class="leg"><i class="sw sw-whp"></i>WHP Llantas</span>
+              <span class="leg"><i class="sw sw-cross"></i>5,252 RPM</span>
+            </div>
+            <span id="ghostNote" class="ghost-note" hidden>Línea punteada tenua = tirada previa</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="dynoCanvas" width="820" height="270" aria-label="Gráfica de curvas de Torque, HP y WHP por RPM"></canvas>
+          </div>
 
-        <!-- Especificaciones stock del auto -->
-        <div id="stockSpecs" class="stock-strip" aria-live="polite">
-          <div><span class="spec-k">HP Stock</span><strong id="specHp">—</strong></div>
-          <div><span class="spec-k">Torque</span><strong id="specTq">—</strong></div>
-          <div><span class="spec-k">Tracción</span><strong id="specDrive">—</strong></div>
-          <div><span class="spec-k">Peso</span><strong id="specWeight">—</strong></div>
+          <!-- KPIs compactos de un solo vistazo -->
+          <div class="kpi-strip" aria-live="polite">
+            <div class="kpi-tile kpi-hero">
+              <span class="kpi-k">WHP Llantas</span>
+              <strong id="outWhp" class="kpi-v">—</strong>
+              <span id="outLoss" class="kpi-sub">—</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-k">HP Motor</span>
+              <strong id="outHp" class="kpi-v">—</strong>
+              <span id="outHpDelta" class="kpi-sub">—</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-k">Torque Máx.</span>
+              <strong id="outTqNm" class="kpi-v">—</strong>
+              <span id="outTqLb" class="kpi-sub">—</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-k">0–100 est.</span>
+              <strong id="outZero" class="kpi-v">—</strong>
+              <span id="outWeight" class="kpi-sub">—</span>
+            </div>
+          </div>
         </div>
-        <p id="carNote" class="car-note"></p>
+      </div>
 
-        <!-- Formulario para "Otro carro" -->
-        <div id="customCarBox" class="custom-box" hidden>
-          <div class="custom-row">
+      <!-- COLUMNA DE CONTROLES (Selector + Taller de Mejoras + Botón Correr) -->
+      <aside class="controls-col" aria-label="Configuración del auto y mejoras">
+        <div class="ctrl-card">
+          <div class="ctrl-head">
+            <span class="step-num">01</span>
+            <h2>Auto Stock</h2>
+            <span id="engineTag" class="engine-chip">I6 TURBO</span>
+          </div>
+
+          <label class="sr-only" for="carSelect">Elige un auto stock</label>
+          <select id="carSelect" class="field-select"></select>
+
+          <div class="stock-mini">
+            <div><span>STOCK</span><strong id="specHp">—</strong></div>
+            <div><span>TORQUE</span><strong id="specTq">—</strong></div>
+            <div><span>DRIVE</span><strong id="specDrive">—</strong></div>
+            <div><span>PESO</span><strong id="specWeight">—</strong></div>
+          </div>
+          <p id="carNote" class="car-note"></p>
+
+          <!-- Formulario "Otro carro" -->
+          <div id="customCarBox" class="custom-box" hidden>
             <label>
               <span>Modelo</span>
               <input id="customName" type="text" maxlength="42" placeholder="Ej.: Honda Civic Si 2008" value="Mi Proyecto Street">
             </label>
+            <div class="custom-2">
+              <label>
+                <span>HP stock</span>
+                <input id="customHp" type="number" min="60" max="1500" step="1" value="190">
+              </label>
+              <label>
+                <span>Tracción</span>
+                <select id="customDrive">
+                  <option value="FWD">FWD (-12%)</option>
+                  <option value="RWD" selected>RWD (-15%)</option>
+                  <option value="AWD">AWD (-20%)</option>
+                </select>
+              </label>
+            </div>
+            <div class="custom-2">
+              <label>
+                <span>Motor</span>
+                <select id="customInduction">
+                  <option value="na" selected>Atmosférico</option>
+                  <option value="turbo">Turbo fábrica</option>
+                </select>
+              </label>
+              <label>
+                <span>Peso (kg)</span>
+                <input id="customWeight" type="number" min="700" max="2800" step="10" value="1380">
+              </label>
+            </div>
           </div>
-          <div class="custom-row custom-row-2">
-            <label>
-              <span>HP stock (motor)</span>
-              <input id="customHp" type="number" min="60" max="1500" step="1" value="190">
+
+          <div class="ctrl-head mods-sep">
+            <span class="step-num">02</span>
+            <h2>Taller de Mods</h2>
+            <button id="resetModsBtn" type="button" class="reset-btn">Stock</button>
+          </div>
+
+          <div class="mods-grid">
+            <label class="mod-row">
+              <input type="checkbox" id="modIntake">
+              <span class="mod-txt">
+                <strong>Admisión alto flujo</strong>
+                <small>Respira mejor arriba</small>
+              </span>
+              <span class="mod-tag" id="tagIntake">+3.5%</span>
             </label>
-            <label>
-              <span>Tracción</span>
-              <select id="customDrive">
-                <option value="FWD">FWD (~12% pérdida)</option>
-                <option value="RWD" selected>RWD (~15% pérdida)</option>
-                <option value="AWD">AWD (~20% pérdida)</option>
-              </select>
+
+            <label class="mod-row">
+              <input type="checkbox" id="modExhaust">
+              <span class="mod-txt">
+                <strong>Escape completo</strong>
+                <small>Más flujo + petardeo</small>
+              </span>
+              <span class="mod-tag" id="tagExhaust">+5%</span>
+            </label>
+
+            <div class="mod-seg">
+              <div class="mod-seg-head">
+                <strong>Repro ECU</strong>
+                <span id="tagEcu" class="mod-tag">Stock</span>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="Nivel de repro ECU">
+                <button type="button" class="seg-btn is-active" data-ecu="0">Stock</button>
+                <button type="button" class="seg-btn" data-ecu="1">Stage 1</button>
+                <button type="button" class="seg-btn" data-ecu="2">Stage 2</button>
+              </div>
+            </div>
+
+            <div class="mod-seg">
+              <div class="mod-seg-head">
+                <strong>Inducción Forzada</strong>
+                <span id="tagFi" class="mod-tag">Stock</span>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="Inducción forzada">
+                <button type="button" class="seg-btn is-active" data-fi="none">Stock</button>
+                <button type="button" class="seg-btn" data-fi="turbo">Turbo + IC</button>
+                <button type="button" class="seg-btn" data-fi="supercharger">Supercarg.</button>
+              </div>
+              <small id="fiHint" class="mod-hint"></small>
+            </div>
+
+            <label class="mod-row">
+              <input type="checkbox" id="modE85">
+              <span class="mod-txt">
+                <strong>Combustible E85</strong>
+                <small>Flama azul + más avance</small>
+              </span>
+              <span class="mod-tag" id="tagE85">+7%</span>
+            </label>
+
+            <label class="mod-row">
+              <input type="checkbox" id="modLight">
+              <span class="mod-txt">
+                <strong>Aligeramiento</strong>
+                <small>-85 kg · -2.5% pérdida</small>
+              </span>
+              <span class="mod-tag">-85 kg</span>
             </label>
           </div>
-          <div class="custom-row custom-row-2">
-            <label>
-              <span>Motor base</span>
-              <select id="customInduction">
-                <option value="na" selected>Atmosférico (NA)</option>
-                <option value="turbo">Turbo de fábrica</option>
-              </select>
-            </label>
-            <label>
-              <span>Peso (kg)</span>
-              <input id="customWeight" type="number" min="700" max="2800" step="10" value="1380">
-            </label>
-          </div>
+
+          <p id="capNotice" class="cap-notice" hidden>
+            Techo seguro de bloque de calle alcanzado.
+          </p>
+
+          <button id="runDynoBtn" type="button" class="btn-run">
+            <span>🔥 CORRER EN DYNO</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- CERTIFICADO / HOJA DE DYNO PRESUMIBLE -->
+    <section id="certificado" class="cert-card" aria-label="Certificado de tirada en Dyno">
+      <div class="cert-main">
+        <div class="cert-brand">
+          <span class="cert-stamp">HOJA DE DYNO · COLITA ESTUDIO</span>
+          <span id="certRankPill" class="rank-pill">Puesto —</span>
+        </div>
+        <div class="cert-car-row">
+          <h2 id="certCarName">Toyota Supra MK4 (2JZ-GTE)</h2>
+          <p id="certMods">Stock</p>
         </div>
 
-        <!-- TALLER DE MEJORAS -->
-        <div class="panel-head mods-head">
-          <span class="step-tag">02</span>
-          <h2>Taller de Mejoras</h2>
-          <button id="resetModsBtn" type="button" class="link-reset">Volver a stock</button>
+        <div class="cert-metrics">
+          <div class="cm cm-primary"><span>WHP LLANTAS</span><strong id="certWhp">—</strong></div>
+          <div class="cm"><span>HP MOTOR</span><strong id="certHp">—</strong></div>
+          <div class="cm"><span>TORQUE MÁX.</span><strong id="certTq">—</strong></div>
+          <div class="cm"><span>0–100 KM/H</span><strong id="certZero">—</strong></div>
         </div>
 
-        <div class="mods-list">
-          <label class="mod-toggle">
-            <input type="checkbox" id="modIntake">
-            <span class="mod-info">
-              <strong>Admisión / Filtro alto flujo</strong>
-              <span id="descIntake">Mejora respiración en altas RPM</span>
-            </span>
-            <span class="mod-pill" id="tagIntake">+3.5%</span>
-          </label>
-
-          <label class="mod-toggle">
-            <input type="checkbox" id="modExhaust">
-            <span class="mod-info">
-              <strong>Escape completo</strong>
-              <span id="descExhaust">Header / downpipe y menor restricción</span>
-            </span>
-            <span class="mod-pill" id="tagExhaust">+5%</span>
-          </label>
-
-          <div class="mod-segmented-wrap">
-            <div class="mod-seg-top">
-              <strong>Repro ECU</strong>
-              <span id="tagEcu" class="mod-pill">Stock</span>
-            </div>
-            <div class="segmented" role="radiogroup" aria-label="Nivel de repro ECU">
-              <button type="button" class="seg-btn is-active" data-ecu="0">Stock</button>
-              <button type="button" class="seg-btn" data-ecu="1">Stage 1</button>
-              <button type="button" class="seg-btn" data-ecu="2">Stage 2</button>
-            </div>
-          </div>
-
-          <div class="mod-segmented-wrap">
-            <div class="mod-seg-top">
-              <strong id="fiLabel">Intercooler + Turbo / Supercargador</strong>
-              <span id="tagFi" class="mod-pill">Stock</span>
-            </div>
-            <div class="segmented" role="radiogroup" aria-label="Inducción forzada">
-              <button type="button" class="seg-btn is-active" data-fi="none">Stock</button>
-              <button type="button" class="seg-btn" data-fi="turbo">Turbo + IC</button>
-              <button type="button" class="seg-btn" data-fi="supercharger">Supercargador</button>
-            </div>
-            <small id="fiHint" class="mod-hint">Inducción forzada con límites realistas para bloque de calle.</small>
-          </div>
-
-          <label class="mod-toggle">
-            <input type="checkbox" id="modE85">
-            <span class="mod-info">
-              <strong>Combustible E85</strong>
-              <span>Más avance y refrigeración anti-detonación</span>
-            </span>
-            <span class="mod-pill" id="tagE85">+7%</span>
-          </label>
-
-          <label class="mod-toggle">
-            <input type="checkbox" id="modLight">
-            <span class="mod-info">
-              <strong>Aligeramiento / pérdida reducida</strong>
-              <span>-85 kg y -2.5% pérdida en transmisión/ruedas</span>
-            </span>
-            <span class="mod-pill">-85 kg</span>
-          </label>
-        </div>
-
-        <p id="capNotice" class="cap-notice" hidden>
-          Límite seguro del dinamómetro aplicado (bloque de calle sin forjados extremos).
+        <p id="verdictText" class="cert-verdict">
+          Pulsa <strong>“CORRER EN DYNO”</strong> para soltar la tirada con audio, rodillos y flama en el corte.
         </p>
-
-        <button id="runDynoBtn" type="button" class="btn-run">
-          <span>🔥 CORRER EN DYNO</span>
-        </button>
       </div>
 
-      <!-- PANEL DE BANCO, GRÁFICA Y RESULTADOS -->
-      <div class="panel panel-stage">
-        <div class="stage-top">
-          <div>
-            <span class="stage-kicker">BANCO DE RODILLOS · COLITA</span>
-            <h2 id="activeCarTitle" class="stage-title">—</h2>
-          </div>
-          <span id="runStateBadge" class="state-badge">Listo</span>
-        </div>
-
-        <!-- Bahía visual con silueta, rodillos y tacómetro -->
-        <div class="dyno-bay">
-          <div class="bay-visual">
-            <svg id="dynoScene" viewBox="0 0 460 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silueta del auto sobre rodillos girando en el dinamómetro">
-              <!-- Fondo de taller cálido -->
-              <rect x="0" y="0" width="460" height="156" rx="14" fill="#EFE7D8"/>
-              <line x1="0" y1="34" x2="460" y2="34" stroke="#E0D5C3" stroke-width="1" stroke-dasharray="4 4"/>
-              <line x1="0" y1="74" x2="460" y2="74" stroke="#E0D5C3" stroke-width="1" stroke-dasharray="4 4"/>
-              <!-- Suelo / fosa de rodillos -->
-              <rect x="0" y="114" width="460" height="42" fill="#E3D7C3"/>
-              <line x1="0" y1="114" x2="460" y2="114" stroke="#C7B8A1" stroke-width="2"/>
-
-              <!-- Correas de sujeción -->
-              <line x1="50" y1="114" x2="108" y2="96" stroke="#C65A2E" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="408" y1="114" x2="348" y2="96" stroke="#C65A2E" stroke-width="2.5" stroke-linecap="round"/>
-
-              <!-- Rodillos traseros y delanteros -->
-              <g id="rollerRearLeft" transform="translate(132,126)">
-                <circle r="15" fill="#2A241E"/>
-                <circle r="10" fill="#463E36"/>
-                <line x1="-10" y1="0" x2="10" y2="0" stroke="#B57620" stroke-width="2"/>
-                <line x1="0" y1="-10" x2="0" y2="10" stroke="#B57620" stroke-width="2"/>
-              </g>
-              <g id="rollerRearRight" transform="translate(168,126)">
-                <circle r="15" fill="#2A241E"/>
-                <circle r="10" fill="#463E36"/>
-                <line x1="-10" y1="0" x2="10" y2="0" stroke="#B57620" stroke-width="2"/>
-                <line x1="0" y1="-10" x2="0" y2="10" stroke="#B57620" stroke-width="2"/>
-              </g>
-              <g id="rollerFrontLeft" transform="translate(292,126)">
-                <circle r="15" fill="#2A241E"/>
-                <circle r="10" fill="#463E36"/>
-                <line x1="-10" y1="0" x2="10" y2="0" stroke="#B57620" stroke-width="2"/>
-                <line x1="0" y1="-10" x2="0" y2="10" stroke="#B57620" stroke-width="2"/>
-              </g>
-              <g id="rollerFrontRight" transform="translate(328,126)">
-                <circle r="15" fill="#2A241E"/>
-                <circle r="10" fill="#463E36"/>
-                <line x1="-10" y1="0" x2="10" y2="0" stroke="#B57620" stroke-width="2"/>
-                <line x1="0" y1="-10" x2="0" y2="10" stroke="#B57620" stroke-width="2"/>
-              </g>
-
-              <!-- Partículas de escape -->
-              <g id="exhaustFx" opacity="0">
-                <circle id="puff1" cx="88" cy="96" r="8" fill="#C65A2E" opacity="0.55"/>
-                <circle id="puff2" cx="72" cy="93" r="11" fill="#B57620" opacity="0.4"/>
-                <circle id="puff3" cx="56" cy="89" r="14" fill="#5A5248" opacity="0.25"/>
-              </g>
-
-              <!-- Chasis del auto -->
-              <g id="carBodyGroup" transform="translate(0,0)">
-                <path id="carSilhouette" d="M100 94 L110 74 L148 72 L182 46 L264 46 L306 71 L356 76 L360 95 L100 95 Z" fill="#1E1B18"/>
-                <path id="carWindow" d="M158 70 L188 51 L256 51 L292 70 Z" fill="#EFE7D8" opacity="0.88"/>
-                <rect id="carAccent" x="108" y="83" width="244" height="3.5" rx="1.5" fill="#C65A2E"/>
-                <!-- Escape -->
-                <rect x="92" y="92" width="10" height="4" rx="1.5" fill="#5A5248"/>
-                <!-- Faro y stop -->
-                <rect x="348" y="79" width="10" height="5" rx="1.5" fill="#F6E7CC"/>
-                <rect x="101" y="78" width="8" height="5" rx="1.5" fill="#C65A2E"/>
-                <!-- Aros / huecos -->
-                <circle cx="150" cy="95" r="24" fill="#EFE7D8"/>
-                <circle cx="310" cy="95" r="24" fill="#EFE7D8"/>
-              </g>
-
-              <!-- Rueda trasera -->
-              <g id="wheelRear" transform="translate(150,95)">
-                <circle r="21" fill="#1E1B18"/>
-                <circle r="13" fill="#CFC4B2"/>
-                <circle r="4" fill="#1E1B18"/>
-                <line x1="-12" y1="0" x2="12" y2="0" stroke="#1E1B18" stroke-width="2.5"/>
-                <line x1="0" y1="-12" x2="0" y2="12" stroke="#1E1B18" stroke-width="2.5"/>
-                <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#5A5248" stroke-width="1.8"/>
-                <line x1="8.5" y1="-8.5" x2="-8.5" y2="8.5" stroke="#5A5248" stroke-width="1.8"/>
-              </g>
-              <!-- Rueda delantera -->
-              <g id="wheelFront" transform="translate(310,95)">
-                <circle r="21" fill="#1E1B18"/>
-                <circle r="13" fill="#CFC4B2"/>
-                <circle r="4" fill="#1E1B18"/>
-                <line x1="-12" y1="0" x2="12" y2="0" stroke="#1E1B18" stroke-width="2.5"/>
-                <line x1="0" y1="-12" x2="0" y2="12" stroke="#1E1B18" stroke-width="2.5"/>
-                <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#5A5248" stroke-width="1.8"/>
-                <line x1="8.5" y1="-8.5" x2="-8.5" y2="8.5" stroke="#5A5248" stroke-width="1.8"/>
-              </g>
-
-              <!-- Etiqueta de tracción -->
-              <g transform="translate(14,14)">
-                <rect width="74" height="22" rx="11" fill="#1E1B18" opacity="0.88"/>
-                <text id="svgDriveLabel" x="37" y="15" text-anchor="middle" fill="#FFFDF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">RWD -15%</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Tacómetro compacto -->
-          <div class="tach-card" aria-label="Tacómetro en vivo">
-            <svg viewBox="0 0 160 112" class="tach-svg" aria-hidden="true">
-              <path d="M18 96 A62 62 0 1 1 142 96" fill="none" stroke="#E2D7C6" stroke-width="11" stroke-linecap="round"/>
-              <path d="M116 42 A62 62 0 0 1 142 96" fill="none" stroke="#C65A2E" stroke-width="11" stroke-linecap="round" opacity="0.35"/>
-              <path id="tachProgress" d="M18 96 A62 62 0 1 1 142 96" fill="none" stroke="#C65A2E" stroke-width="11" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="270"/>
-              <g id="tachNeedle" transform="rotate(-126 80 86)">
-                <line x1="80" y1="86" x2="80" y2="30" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round"/>
-                <circle cx="80" cy="86" r="7" fill="#1E1B18"/>
-                <circle cx="80" cy="86" r="3" fill="#FFFDF8"/>
-              </g>
-            </svg>
-            <div class="tach-readout">
-              <strong id="liveRpm">900</strong>
-              <span>RPM</span>
-            </div>
-            <div class="tach-sub">
-              <span>Vivo: <b id="liveHp">—</b> HP</span>
-              <span>Redline: <b id="liveRedline">—</b></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Gráfica Canvas Torque / HP / WHP -->
-        <div class="chart-wrap">
-          <div class="chart-legend">
-            <span class="leg"><i class="sw sw-hp"></i>HP al motor</span>
-            <span class="leg"><i class="sw sw-tq"></i>Torque (lb-ft)</span>
-            <span class="leg"><i class="sw sw-whp"></i>WHP llantas</span>
-            <span class="leg leg-cross"><i class="sw sw-cross"></i>Cruce 5,252 RPM</span>
-          </div>
-          <div class="canvas-box">
-            <canvas id="dynoCanvas" width="760" height="330" aria-label="Gráfica de curvas de potencia y torque por RPM"></canvas>
-          </div>
-        </div>
-
-        <!-- Resultados KPI -->
-        <div class="kpi-grid" aria-live="polite">
-          <div class="kpi-card kpi-main">
-            <span class="kpi-k">WHP a las Llantas</span>
-            <strong id="outWhp" class="kpi-v">—</strong>
-            <span id="outLoss" class="kpi-note">—</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-k">HP al Motor</span>
-            <strong id="outHp" class="kpi-v">—</strong>
-            <span id="outHpDelta" class="kpi-note">—</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-k">Torque Máximo</span>
-            <strong id="outTqNm" class="kpi-v">—</strong>
-            <span id="outTqLb" class="kpi-note">—</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-k">0–100 km/h est.</span>
-            <strong id="outZero" class="kpi-v">—</strong>
-            <span id="outWeight" class="kpi-note">—</span>
-          </div>
-        </div>
-
-        <!-- Veredicto + Botón Viral -->
-        <div class="verdict-bar">
-          <p id="verdictText" class="verdict-text">
-            Dale a <strong>“CORRER EN DYNO”</strong> para lanzar la tirada completa y ver el cruce en 5,252 RPM.
-          </p>
-          <button id="copyResultBtn" type="button" class="btn-copy">
-            📋 Copiar mi resultado para entrar al Top 10
-          </button>
-          <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
-        </div>
+      <div class="cert-actions">
+        <button id="exportPngBtn" type="button" class="btn-action btn-png">
+          📸 Guardar imagen de mi Dyno
+        </button>
+        <button id="copyResultBtn" type="button" class="btn-action btn-copy">
+          📋 Copiar resultado para el Top 10
+        </button>
+        <p id="actionFeedback" class="action-feedback" role="status" aria-live="polite"></p>
       </div>
     </section>
 
     <!-- RANKING DE LA COMUNIDAD -->
-    <section id="ranking" class="ranking-section">
+    <section id="ranking" class="ranking-card">
       <div class="ranking-head">
         <div>
-          <p class="kicker">Comunidad Colita Estudio</p>
+          <span class="bay-kicker">COMUNIDAD COLITA ESTUDIO</span>
           <h2>Top 10 Dyno — Comunidad Colita Estudio</h2>
           <p class="ranking-sub">
-            Precargado con 5 marcas de referencia del taller. Pega tu resultado en los comentarios de TikTok o YouTube
-            para entrar al próximo corte.
+            5 marcas base del taller calibradas con la misma física. Pega tu resultado en comentarios de TikTok o
+            YouTube para pelear un puesto.
           </p>
         </div>
-        <div id="userRankBadge" class="rank-preview-badge">Tu tirada: —</div>
+        <div id="userRankBadge" class="rank-preview">Tu tirada: —</div>
       </div>
 
       <div class="table-wrap">
@@ -392,18 +315,15 @@
       </div>
 
       <p class="ranking-note">
-        Nota: Las cifras son una simulación educativa basada en la relación real
-        <code>HP = Torque (lb-ft) × RPM / 5,252</code> y pérdidas típicas de transmisión (<code>~12% FWD</code>,
-        <code>~15% RWD</code>, <code>~20% AWD</code>).
+        Física real aplicada: <code>HP = Torque (lb-ft) × RPM / 5,252</code> · pérdidas de transmisión:
+        <code>~12% FWD</code>, <code>~15% RWD</code>, <code>~20% AWD</code>.
       </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Colita Estudio · Hecho en Honduras</span>
-      <a href="../" class="footer-link">← Volver al Hub principal</a>
-    </div>
+    <span>© 2026 Colita Estudio · Hecho en Honduras</span>
+    <a href="../">← Volver al Hub principal</a>
   </footer>
 
   <script src="dyno.js"></script>
