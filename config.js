@@ -4,7 +4,6 @@ window.SITE_CONFIG = {
   colitaYouTube: 'https://www.youtube.com/@ColitaEstudios',
   colitaTikTok: 'https://www.tiktok.com/@colita.estudios',
   colitaEmail: 'estudioscolita@gmail.com',
-  // Pega aquí el enlace de descarga en itch.io cuando esté publicado.
-  // Si está vacío, /bodycam/ muestra el botón deshabilitado "Disponible hoy en la noche (Gratis hasta el 1 de enero)".
-  bodycamDownloadUrl: ''
+  // Enlace oficial en vivo de descarga promocional en itch.io (gratis hasta el 1 de enero).
+  bodycamDownloadUrl: 'https://colita-estudios.itch.io/tactical-bodycam-kit-ue5'
 };
