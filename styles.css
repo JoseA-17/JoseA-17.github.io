@@ -760,3 +760,16 @@ h3 {
     padding: 0.36rem 0.5rem;
   }
 }
+
+:root{--bg:#f6f5f1;--surface:#fff;--surface-alt:#efeee9;--border:#deded8;--terracotta:#b6431c;--radius:16px;--shadow:0 8px 28px #24190808}
+.hero-card{border-radius:22px;box-shadow:none}
+.hero-copy h1{letter-spacing:-.065em;line-height:1.06}
+.hero-dyno-teaser{background:#171b20;color:#fff;border:0;border-radius:14px;padding:1.35rem}
+.hero-dyno-teaser :is(.teaser-label,.teaser-footer,.teaser-footer strong){color:#f3efe6}
+.hero-dyno-teaser svg text{fill:#d3d7dc}
+.hero-dyno-teaser svg line{stroke:#42484e}
+.hero-dyno-teaser svg path:first-of-type{stroke:#ecb66a}
+.hero-dyno-teaser svg path:last-of-type{stroke:#ff7045}
+.hero-dyno-teaser svg circle{fill:#ff7045}
+.hero-actions .btn{border-radius:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
